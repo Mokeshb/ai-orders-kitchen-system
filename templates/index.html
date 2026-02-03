@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mokesh Pizza House</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>🍕 Mokesh Pizza House</h1>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/menu">Menu</a>
+            <a href="/order">Order Now</a>
+        </nav>
+    </header>
+    <main>
+        <section class="hero">
+            <h2>50% OFF ALL PIZZAS - This Week Only!</h2>
+            <button onclick="location.href='/order'">Start Your Order</button>
+        </section>
+        <section class="carousel">
+            <img src="{{ url_for('static', filename='images/pizza.png') }}" alt="Pizza">
+            <img src="{{ url_for('static', filename='images/burger.png') }}" alt="Burger">
+            <img src="{{ url_for('static', filename='images/subs.png') }}" alt="Subs">
+            <img src="{{ url_for('static', filename='images/pasta.png') }}" alt="Pasta">
+            <img src="{{ url_for('static', filename='images/fries.png') }}" alt="Fries">
+        </section>
+    </main>
+</body>
+</html>

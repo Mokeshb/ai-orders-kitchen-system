@@ -1,0 +1,6 @@
+
+body { font-family: Arial, sans-serif; background: #fff; color: #333; }
+header { background: #003580; color: #fff; padding: 1em; text-align: center; }
+header nav a { color: white; margin: 0 15px; text-decoration: none; }
+.hero { background: #ffe; padding: 2em; text-align: center; }
+.carousel img { width: 150px; margin: 10px; }

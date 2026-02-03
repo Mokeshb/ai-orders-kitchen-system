@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Display System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        .order { border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; border-radius: 5px; }
+        .order-header { display: flex; justify-content: space-between; }
+        .order-id { font-weight: bold; font-size: 1.2em; }
+        .order-time { color: #666; }
+        .order-items { margin-top: 10px; }
+        .item { margin-left: 15px; padding: 5px 0; }
+        .item-options { font-size: 0.9em; color: #555; margin-left: 10px; }
+        .status-buttons { margin-top: 10px; }
+        button { padding: 5px 10px; margin-right: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Kitchen Orders</h1>
+    <div id="orders-container"></div>
+
+    <script>
+        function fetchOrders() {
+            fetch('/orders')
+                .then(response => response.json())
+                .then(orders => {
+                    const container = document.getElementById('orders-container');
+                    container.innerHTML = '';
+                    
+                    orders.forEach(order => {
+                        const orderDiv = document.createElement('div');
+                        orderDiv.className = 'order';
+                        
+                        orderDiv.innerHTML = `
+                            <div class="order-header">
+                                <span class="order-id">Order #${order.id}</span>
+                                <span class="order-time">${new Date(order.created_at).toLocaleTimeString()}</span>
+                            </div>
+                            <div class="order-items">
+                                ${order.items.map(item => `
+                                    <div class="item">
+                                        ${item.quantity}x ${item.name} - $${(item.price * item.quantity).toFixed(2)}
+                                        ${item.options ? `<div class="item-options">${
+                                            Object.entries(item.options).map(([k, v]) => `${k}: ${v}`).join(', ')
+                                        }</div>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="status-buttons">
+                                <button onclick="updateOrder(${order.id}, 'preparing')">Preparing</button>
+                                <button onclick="updateOrder(${order.id}, 'ready')">Ready</button>
+                            </div>
+                        `;
+                        
+                        container.appendChild(orderDiv);
+                    });
+                });
+        }
+
+        function updateOrder(orderId, status) {
+            fetch(`/orders/${orderId}/update`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.status === 'success') {
+                      fetchOrders();
+                  }
+              });
+        }
+
+        // Fetch orders on load and every 10 seconds
+        fetchOrders();
+        setInterval(fetchOrders, 10000);
+    </script>
+</body>
+</html>
